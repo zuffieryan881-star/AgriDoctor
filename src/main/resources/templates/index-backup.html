@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriDoctor | Smart Farming Assistant</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f7f2;color:#26352a}
+header{background:#174b32;color:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold}.logo span{color:#a8df83}header small{color:#d6ead6}
+.container{max-width:1150px;margin:35px auto;padding:0 20px}
+.hero{background:linear-gradient(120deg,#174b32,#38834c);color:white;padding:38px;border-radius:18px;margin-bottom:25px}
+.hero h1{font-size:34px;margin:0 0 12px}.hero p{line-height:1.6;color:#e4f2e5;max-width:650px}
+.tag{display:inline-block;background:#e0f2df;color:#24623b;padding:8px 13px;border-radius:20px;font-size:12px;font-weight:bold}
+.layout{display:grid;grid-template-columns:1.5fr 1fr;gap:22px}.card{background:white;border-radius:16px;padding:25px;box-shadow:0 5px 20px #183d1710}
+.card h2{margin-top:0;color:#205638}label{display:block;font-weight:bold;margin:17px 0 8px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #d8e2d7;border-radius:9px;font-size:15px;background:#fbfdfb}
+textarea{min-height:110px;resize:vertical}button{background:#287b43;color:white;border:0;padding:14px 22px;border-radius:9px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:18px;width:100%}
+button:hover{background:#195c31}.result{display:none;margin-top:22px;padding:18px;background:#edf7ed;border-radius:12px;border-left:5px solid #36834b}
+.result h3{color:#205638;margin-top:0}.result-item{background:white;padding:15px;border-radius:10px;margin:12px 0}.result-item p{line-height:1.5}
+.tip{padding:15px;border-bottom:1px solid #e7eee6;line-height:1.5}.tip:last-child{border:0}.tip strong{color:#24623b}
+footer{text-align:center;padding:28px;color:#718073;font-size:13px}.notice{font-size:12px;color:#718073;line-height:1.5;margin-top:15px}
+@media(max-width:750px){.layout{grid-template-columns:1fr}.hero h1{font-size:27px}header{padding:18px 5%}}
+</style>
+</head>
+<body>
+<header><div class="logo">Agri<span>Doctor</span></div><small>Smart Farming Assistant</small></header>
+<main class="container">
+<section class="hero"><span class="tag">AGRICULTURAL TECHNOLOGY</span><h1>Healthy Crops. Better Harvests.</h1><p>Get help identifying possible crop diseases and learn practical ways to protect your farm. Designed with Kenyan farmers in mind.</p></section>
+<div class="layout">
+<section class="card">
+<h2>Crop Health Assessment</h2><p>Tell us what is happening to your crop.</p>
+<form id="diagnosisForm">
+<label for="crop">Select your crop</label>
+<select id="crop" required><option value="">Choose a crop</option><option value="maize">Maize</option><option value="tomato">Tomato</option><option value="beans">Beans</option><option value="potato">Potato</option><option value="rice">Rice</option></select>
+<label for="location">Farm location</label><input id="location" placeholder="e.g. Nakuru, Kenya">
+<label for="climate">Current weather conditions</label>
+<select id="climate"><option value="unknown">Not sure</option><option value="rainy">Rainy / Humid</option><option value="dry">Dry / Hot</option><option value="cool">Cool / Wet</option></select>
+<label for="symptoms">Describe the symptoms</label><textarea id="symptoms" required placeholder="e.g. Yellow leaves with brown spots..."></textarea>
+<label for="photo">Upload a crop photo (optional)</label><input type="file" id="photo" accept="image/*">
+<button type="submit">Check Crop Health</button>
+</form>
+<div class="result" id="result" aria-live="polite"></div>
+<p class="notice">This is an early demonstration tool. It uses symptom keywords and a small reference database. It does not analyse uploaded photos or provide a confirmed diagnosis.</p>
+</section>
+<aside class="card"><h2>Farmers' Knowledge Hub</h2>
+<div class="tip"><strong>01. Inspect your crops</strong><p>Check leaves, stems and fruits regularly for unusual changes.</p></div>
+<div class="tip"><strong>02. Monitor the weather</strong><p>Wet and humid conditions can encourage certain crop diseases.</p></div>
+<div class="tip"><strong>03. Maintain farm hygiene</strong><p>Remove diseased plant material safely and keep the farm clean.</p></div>
+<div class="tip"><strong>04. Seek expert advice</strong><p>Contact an agricultural extension officer when symptoms are unclear.</p></div>
+</aside>
+</div></main>
+<footer>AgriDoctor © 2026 | Supporting smarter agriculture in Kenya</footer>
+<script>
+const diseases={
+maize:[
+{name:"Northern Corn Leaf Blight",keys:["brown","long spots","elongated","leaf lesions"],climate:["rainy"],description:"A fungal disease that can cause long greyish or brown lesions on maize leaves.",advice:"Seek local agricultural advice. Use healthy seed, suitable resistant varieties and manage crop residues."},
+{name:"Maize Streak Disease",keys:["yellow lines","yellow streaks","streaks"],climate:[],description:"A viral disease associated with yellow streaking on maize leaves.",advice:"Monitor affected plants and seek advice on resistant varieties and local disease management."}],
+tomato:[
+{name:"Early Blight",keys:["brown spots","rings","yellow leaves","dark spots"],climate:["rainy"],description:"A disease that can cause dark spots, sometimes with ring-like patterns, on leaves.",advice:"Avoid wetting leaves when watering, improve airflow and remove affected plant material."},
+{name:"Bacterial Wilt",keys:["wilting","drooping","wilt"],climate:[],description:"A bacterial disease that can cause sudden wilting of tomato plants.",advice:"Seek expert confirmation. Use clean planting material and avoid moving contaminated soil."}],
+beans:[
+{name:"Bean Rust",keys:["orange spots","rust spots","brown spots"],climate:["rainy"],description:"A fungal disease that may produce rust-coloured spots on bean leaves.",advice:"Use healthy seed, monitor plants and remove heavily affected plant material."},
+{name:"Bean Mosaic",keys:["yellow","mosaic","mottled"],climate:[],description:"A viral disease that can cause mottled or mosaic-like leaf colouring.",advice:"Use certified healthy seed and seek local advice on managing insect vectors."}],
+potato:[{name:"Late Blight",keys:["dark spots","water soaked","dark patches","brown patches"],climate:["rainy","cool"],description:"A serious disease that can spread quickly in cool, wet conditions.",advice:"Seek prompt agricultural advice, use healthy certified seed and remove infected plants as advised."}],
+rice:[{name:"Rice Blast",keys:["diamond spots","grey centres","leaf spots"],climate:["rainy"],description:"A fungal disease that may cause diamond-shaped lesions with grey centres.",advice:"Use healthy seed and locally recommended resistant varieties. Ask an extension officer for guidance."}]
+};
+document.getElementById("diagnosisForm").addEventListener("submit",function(e){
+e.preventDefault();const crop=document.getElementById("crop").value;const symptoms=document.getElementById("symptoms").value.toLowerCase();const climate=document.getElementById("climate").value;const result=document.getElementById("result");
+const matches=diseases[crop].map(d=>{let score=d.keys.filter(k=>symptoms.includes(k)).length;if(d.climate.includes(climate))score+=1;return {...d,score};}).filter(d=>d.score>0).sort((a,b)=>b.score-a.score);
+let html="<h3>Assessment Results</h3>";if(matches.length===0){html+="<p>No close match was found in our current database. Try describing the symptoms in more detail or consult an agricultural extension officer.</p>";}else{html+="<p>These are possible matches based on the information provided:</p>";matches.forEach(d=>{html+=`<div class="result-item"><h3>${d.name}</h3><p>${d.description}</p><strong>Suggested next steps:</strong><p>${d.advice}</p></div>`;});}
+html+="<p class='notice'>These are possible matches, not a confirmed diagnosis. A qualified agricultural officer can examine the crop and confirm the cause.</p>";result.innerHTML=html;result.style.display="block";
+});
+</script></body></html>
+s
